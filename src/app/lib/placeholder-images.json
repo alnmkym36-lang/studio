@@ -1,0 +1,35 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "hero-bg",
+      "description": "Abstract engineering background with blue lines and blueprints",
+      "imageUrl": "https://picsum.photos/seed/engineering1/1920/1080",
+      "imageHint": "engineering blueprint"
+    },
+    {
+      "id": "project-residential",
+      "description": "Modern residential building development design",
+      "imageUrl": "https://picsum.photos/seed/resid/800/600",
+      "imageHint": "residential architecture"
+    },
+    {
+      "id": "project-infrastructure",
+      "description": "Urban infrastructure and road networks",
+      "imageUrl": "https://picsum.photos/seed/infra/800/600",
+      "imageHint": "urban infrastructure"
+    },
+    {
+      "id": "project-industrial",
+      "description": "Industrial manufacturing plant layout",
+      "imageUrl": "https://picsum.photos/seed/manuf/800/600",
+      "imageHint": "industrial factory"
+    },
+    {
+      "id": "project-dashboard",
+      "description": "Smart engineering data visualization dashboard",
+      "imageUrl": "https://picsum.photos/seed/dash/800/600",
+      "imageHint": "data dashboard"
+    }
+  ]
+}
