@@ -1,28 +1,30 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { ArrowRight, ChevronDown, MousePointer2 } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
+import Image from "next/image";
+import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 export function Hero() {
+  const coverImage = PlaceHolderImages.find(img => img.id === "hero-cover");
+
   return (
     <section id="home" className="relative min-h-screen flex items-center pt-20 overflow-hidden">
-      <div className="absolute inset-0 z-0 bg-engineering-grid opacity-40" />
-      <div className="absolute top-1/4 -left-20 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px] animate-pulse" />
-      <div className="absolute bottom-1/4 -right-20 w-[500px] h-[500px] bg-accent/5 rounded-full blur-[120px]" />
-      
-      <svg className="absolute inset-0 w-full h-full opacity-[0.03] pointer-events-none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <pattern id="smallGrid" width="10" height="10" patternUnits="userSpaceOnUse">
-            <path d="M 10 0 L 0 0 0 10" fill="none" stroke="currentColor" strokeWidth="0.5"/>
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#smallGrid)" />
-        <path d="M0 100 L1000 100 M200 0 L200 1000 M0 500 L1000 500 M800 0 L800 1000" stroke="currentColor" strokeWidth="1" />
-        <circle cx="200" cy="100" r="4" fill="currentColor" />
-        <circle cx="800" cy="500" r="4" fill="currentColor" />
-        <path d="M100 200 L400 600" stroke="currentColor" strokeWidth="1" strokeDasharray="10,10" />
-      </svg>
+      {/* Background Image/Cover */}
+      <div className="absolute inset-0 z-0">
+        <Image 
+          src={coverImage?.imageUrl || "https://picsum.photos/seed/engineering/1920/1080"}
+          alt="Hero Background"
+          fill
+          className="object-cover opacity-20"
+          priority
+          data-ai-hint={coverImage?.imageHint || "engineering background"}
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/20 via-background to-background" />
+      </div>
 
+      <div className="absolute inset-0 z-0 bg-engineering-grid opacity-30 pointer-events-none" />
+      
       <div className="container mx-auto px-6 relative z-10">
         <div className="max-w-4xl">
           <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 mb-8 animate-in fade-in slide-in-from-left-4 duration-700">
@@ -57,7 +59,10 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center space-y-2 opacity-50 animate-bounce cursor-pointer" onClick={() => document.getElementById('about')?.scrollIntoView()}>
+      <div 
+        className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center space-y-2 opacity-50 animate-bounce cursor-pointer z-20" 
+        onClick={() => document.getElementById('about')?.scrollIntoView()}
+      >
         <span className="text-[10px] uppercase tracking-[0.3em] font-bold">Scroll</span>
         <ChevronDown className="h-5 w-5" />
       </div>
